@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebMail</title>
+      <link rel="stylesheet" href="webmail.css">
+</head>
+<body>
+     <div class="mail-container">
+    <h1>📧 Webmail Sistemi</h1>
+    <p>Mesajınızı göndərin</p>
+
+    <input type="text" id="name" placeholder="Ad Soyad">
+    <input type="email" id="email" placeholder="Email">
+    <input type="text" id="subject" placeholder="Mövzu">
+
+    <textarea id="message" placeholder="Mesajınızı yazın..."></textarea>
+
+    <button onclick="sendMail()">Göndər</button>
+
+    <p id="status"></p>
+
+  </div>
+
+  <script src="webmail.js"></script>
+  function sendMail() {
+<script>
+    function sendMail() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const subject = document.getElementById("subject").value;
+  const message = document.getElementById("message").value;
+
+  fetch("http://localhost:3000/send-email", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name,
+      email,
+      subject,
+      message
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("status").innerText = "Email göndərildi ✔";
+  })
+  .catch(err => {
+    document.getElementById("status").innerText = "Xəta baş verdi ❌";
+  });
+}
+</script>
+</body>
+</html>

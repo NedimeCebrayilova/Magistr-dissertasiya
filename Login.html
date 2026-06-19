@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDU İT Kafedrası - Səsli Giriş</title>
+    <link rel="stylesheet" href="Logın.css">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="main">      
+        <input type="checkbox" id="chk" aria-hidden="true">
+
+            <div class="signup">
+                <form id="signupForm">
+                    <label for="chk" aria-hidden="true" onclick="activateVoice()" onmouseover="speak('Qeydiyyat bölməsi. Mikrofonu aktiv etmək üçün bura klikləyin')">Sign up</label>
+                    
+                    <input type="text" id="su_username" name="txt" placeholder="İstifadəçi adı" required="" 
+                           autocomplete="off" ondblclick="startSpeech(this)">
+                    
+                    <input type="email" id="su_email" name="email" placeholder="Email" required="" 
+                           autocomplete="off" ondblclick="startSpeech(this)">
+                    
+                    <input type="password" id="su_password" name="pswd" placeholder="Şifrə" required="" 
+                           ondblclick="startSpeech(this)">
+                    
+                    <button type="submit" onmouseover="speak('Qeydiyyatı tamamlamaq üçün klikləyin')">Sign up</button>
+                </form>
+            </div>
+
+            <div class="login">
+                <form id="loginForm">
+                    <label for="chk" aria-hidden="true" onmouseover="speak('Giriş bölməsi')">Login</label>
+                    
+                    <input type="email" id="lg_email" name="email" placeholder="Email" required="" 
+                           autocomplete="off" ondblclick="startSpeech(this)">
+                    
+                    <input type="password" id="lg_password" name="pswd" placeholder="Şifrə" required="" 
+                           ondblclick="startSpeech(this)">
+                    
+                    <button type="submit" onmouseover="speak('Hesaba giriş düyməsi')">Login</button>
+                </form>
+            </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+	<script>
+        // 1. Səsləndirmə Modulu (Text-to-Speech)
+function speak(text, callback) {
+    // Əvvəlki bütün səsləri dərhal dayandır (növbəni təmizlə)
+    window.speechSynthesis.cancel();
+
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'tr-TR'; // Azərbaycan dilinə ən yaxın və keyfiyyətli səs
+    msg.rate = 1.0;
+    msg.pitch = 1;
+
+    msg.onend = function () {
+        if (callback) callback();
+    };
+
+    window.speechSynthesis.speak(msg);
+}
+
+// 2. Səsli Tanıma Modulu (Speech-to-Text)
+function startSpeech(element) {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    
+    if (!SpeechRec) {
+        alert("Brauzeriniz Speech API dəstəkləmir. Chrome istifadə etməyiniz tövsiyə olunur.");
+        return;
+    }
+
+    const recognition = new SpeechRec();
+    recognition.lang = 'az-AZ';
+    recognition.interimResults = false; // Yalnız tam nəticəni götür
+    recognition.maxAlternatives = 1;
+
+    // Email sahəsindəki problemi həll etmək üçün:
+    // Mikrofonu dərhal dayandırıb "Dinləyirəm" dedikdən sonra aktivləşdiririk
+    window.speechSynthesis.cancel(); 
+
+    speak("Dinləyirəm", function() {
+        // Səs bitdikdən dərhal sonra (gecikmə olmadan) mikrofonu açırıq
+        try {
+            recognition.start();
+        } catch (e) {
+            console.log("Tanıma artıq aktivdir.");
+        }
+    });
+
+    recognition.onstart = function() {
+        element.placeholder = "İndi danışın...";
+        element.style.backgroundColor = "#e8f0fe"; // Sahəni vizual fərqləndir
+        element.style.border = "2px solid #2ed573";
+    };
+
+    recognition.onresult = function(event) {
+        let result = event.results[0][0].transcript;
+        
+        // --- Xüsusi Filtrlər ---
+        
+        // 1. Brauzer öz dediyi təlimatı yazıbsa, onu sil
+        const instructions = ["istifadəçi", "elektron", "şifrə", "dinləyirəm"];
+        const heardInstruction = instructions.some(word => result.toLowerCase().includes(word));
+        
+        if (heardInstruction) {
+            element.placeholder = "Yenidən danışın...";
+            return;
+        }
+
+        // 2. Əgər sahə emaildirsə, boşluqları sil və "at" sözünü @ ilə əvəz et
+        if (element.type === "email") {
+            result = result.toLowerCase().replace(/\s/g, '').replace(/at/g, '@');
+        }
+
+        // Nəticəni sahəyə yaz
+        element.value = result;
+        speak("Yazıldı");
+    };
+
+    recognition.onerror = function(event) {
+        console.error("Səs xətası:", event.error);
+        element.style.backgroundColor = "";
+        element.style.border = "none";
+        
+        if (event.error === 'not-allowed') {
+            alert("Mikrofon icazəsi rədd edildi!");
+        }
+    };
+
+    recognition.onend = function() {
+        element.style.backgroundColor = "";
+        element.style.border = "none";
+        if (!element.value) {
+            element.placeholder = "Baş tutmadı...";
+        }
+    };
+}
+
+// 3. Aktivasiya funksiyası (Label klikləndikdə)
+function activateVoice() {
+    speak("Səsli köməkçi aktivdir. Sahələrə iki dəfə klikləyərək məlumatları daxil edə bilərsiniz.");
+}
+    </script>
+</body>
+</html>

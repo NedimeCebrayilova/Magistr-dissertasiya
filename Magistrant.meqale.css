@@ -1,0 +1,103 @@
+.it-papers {
+  background: #f5f8ff;
+  padding: 80px 0;
+  font-family: system-ui;
+}
+
+.it-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.it-header h1 {
+  color: #043363;
+  font-size: 34px;
+}
+
+.it-header p {
+  color: #666;
+}
+
+/* FILTERS */
+.it-filters {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.it-filters button {
+  padding: 8px 16px;
+  border: 1px solid #043363;
+  background: white;
+  color: #043363;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.it-filters button:hover,
+.it-filters button.active {
+  background: #043363;
+  color: white;
+}
+
+/* GRID */
+.it-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+/* CARD */
+.it-card {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+  transition: 0.3s;
+  position: relative;
+}
+
+.it-card:hover {
+  transform: translateY(-10px);
+}
+
+/* TAG */
+.tag {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #043363;
+  color: white;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 10px;
+}
+
+/* TEXT */
+.it-card h3 {
+  margin-top: 25px;
+  color: #043363;
+}
+
+.it-card p {
+  color: #555;
+  font-size: 14px;
+  margin: 10px 0 20px;
+}
+
+/* META */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #777;
+}
+
+.meta a {
+  color: #043363;
+  font-weight: bold;
+  text-decoration: none;
+}

@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MDU.İT.Kafedra</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+  </head>
+  <body>
+    <div class="hero">
+    <header class="container">
+  <nav class="main-nav">
+    <div class="logo">
+      <span class="mdu-logo">
+        <img src="Loqo-goy-scaled2026-1536x654.png" />
+      </span>
+    </div>
+    <ul class="menu">
+      <li class="dropdown">
+        <a href="#">Kafedra haqqında <i class="fa fa-chevron-down"></i></a>
+        <ul class="submenu">
+          <li><a href="https://mdu.edu.az/informasiya-texnologiyalari/">Kafedranın yaranma tarixi</a></li>
+          <li><a href="https://mdu.edu.az/informasiya-texnologiyalari/">Əməkdaşlar</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">Təhsil <i class="fa fa-chevron-down"></i></a>
+        <ul class="submenu">
+          <li><a href="https://mdu.edu.az/informasiya-texnologiyalari/">İxtisaslar</a></li>
+          <li><a href="https://mdu.edu.az/tehsil-proqrami/">Tədris proqramları</a></li>
+          <li><a href="https://mdu.edu.az/informasiya-texnologiyalari/">Bakalavriat</a></li>
+         <li class="dropdown-right">
+  <a href="#">Magistr</a>
+  <ul class="submenu-right">
+      <li><a href="Magistrant.meqale.html">Məqalələr</a></li>
+  </ul>
+</li>
+          <li><a href="#">Digital EDU</a></li>
+          <li><a href="WebMail.html">WEBmail</a></li>
+          <li><a href="https://mduaz-my.sharepoint.com/personal/muhendis_videoders_mdu_edu_az/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fmuhendis%5Fvideoders%5Fmdu%5Fedu%5Faz%2FDocuments%2FM%C3%BCh%C9%99ndislik%20fak%C3%BClt%C9%99si&ga=1">Elektron kitabxana</a></li>
+          <li><a href="https://mduaz-my.sharepoint.com/:x:/g/personal/asuda_abdurrahmanova_mdu_edu_az/IQA90gEYcNtVT41tzZagJubKAep99x6XYS8EEUN-XwQm-w0?e=tdLYZS&nav=MTVfezExQjM3ODZGLTgzODgtNDFCQS05NDAwLUNEQjI3MUVCQzNCQn0">Elektron cədvəl</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#">Tələbələr<i class="fa fa-chevron-down"></i></a>
+        <ul class="submenu">
+          <li><a href="#">Qaydalar və sənədlər</a></li>
+          <li><a href="#">Təcrübə proqramları</a></li>
+          <li class="dropdown-right">
+            <a href="#">Məzunlar</a>
+            <ul class="submenu-right">
+              <li><a href="#">Məzun şəbəkəsi</a></li>
+              <li><a href="#">Uğur hekayələri</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="#elaqe">Əlaqə</a></li>
+      <li> <a href="Login.html" style="color:white;">Qeydiyyat</a></li>
+      <div class="brightness-control">
+  <i class="fa-solid fa-moon moon-icon"></i>
+  <input type="range" min="50" max="150" value="100" id="brightness">
+    <i class="fa-solid fa-sun sun-icon"></i>
+</div>
+    </ul>
+<div class="ai-assistant">
+
+<button class="ai-button" onclick="toggleChat()">
+🤖 AI Köməkçi
+</button>
+
+<div id="chatBox" class="chat-box">
+
+<div class="chat-header">
+AI Köməkçi
+</div>
+
+<div id="messages" class="chat-messages"></div>
+
+<div class="chat-input">
+<input type="text" id="userInput" placeholder="Sualınızı yazın...">
+<button onclick="sendMessage()">Göndər</button>
+</div>
+</div>
+</div>
+  </nav>
+</header>
+<div class="swiper mySwiper">
+  <div class="swiper-wrapper" id="sortable-slides">
+    <div class="swiper-slide"><img src="IMG-20250314-WA0504.jpg" alt=""></div>
+    <div class="swiper-slide"><img src="2-10-scaled.jpeg" alt=""></div>
+      <div class="swiper-slide"><img src="11-3.jpg" alt=""></div>
+    <!-- Digər slides -->
+  </div>
+  <div class="swiper-button-next"></div>
+  <div class="swiper-button-prev"></div>
+</div>
+      <div class="heroContent container">
+        <h1>Mingəçevir Dövlət Universiteti</h1>
+        <p>İnformasiya texnologiyalari kafedrası</p>
+        <div class="searchArea">
+          <input type="text" placeholder="Nə axtarırsınız?" />
+
+          <div>
+            <select name="links" id="" size="1" onchange="window.location.href=this.value;">
+              <option value="">İxtisaslar</option>
+              <option value="https://mdu.edu.az/wp-content/uploads/2023/02/050616-%E2%80%93-Informasiya-texnologiyalari.pdf">İnformasiya texnologiyaları</option>
+              <option value="https://mdu.edu.az/wp-content/uploads/2023/02/050615-%E2%80%93-Informasiya-t%C9%99hluk%C9%99sizliyi.pdf">İnformasiya təhlükəsizliyi</option>
+              <option value="https://mdu.edu.az/wp-content/uploads/2023/02/050509-%E2%80%93-Komputer-elml%C9%99ri.pdf">Kompüter elmləri</option>
+              <option value="https://mdu.edu.az/wp-content/uploads/2023/02/050620-%E2%80%93-Komputer-muh%C9%99ndisliyi.pdf">Kompüter mühəndisliyi</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="popularCategory container">
+        <div class="category">
+         <div class="icon">
+  <i class="fa-solid fa-building-columns"></i>
+</div>
+          <p>
+            <a href="https://mdu.edu.az/">Mingəçevir Dövlət Universiteti</a>
+          </p>
+        </div>
+        <div class="category">
+          <div class="icon">
+           <i class="fa-solid fa-book-open"></i>
+          </div>
+          <p>
+            <a href="https://mduaz-my.sharepoint.com/personal/muhendis_videoders_mdu_edu_az/_layouts/15/onedrive.aspx?ga=1&id=%2Fpersonal%2Fmuhendis%5Fvideoders%5Fmdu%5Fedu%5Faz%2FDocuments%2FM%C3%BCh%C9%99ndislik%20fak%C3%BClt%C9%99si%2FK%C4%B0TABLAR%2F%C4%B0nformasiya%20texnologiyalar%C4%B1" >Elektron Kitabxana</a>
+          </p>
+        </div>
+        <div class="category">
+          <div class="icon">
+              <i class="fa-solid fa-microphone-lines"></i>
+          </div>
+          <p>
+            <a href="https://mdu.edu.az/universitet-konfranslari"
+              >Elmi konfranslar</a
+            >
+          </p>
+        </div>
+        <div class="category">
+          <div class="icon">
+            <i class="fa-solid fa-user-tie"></i>
+          </div>
+          <p>
+            <a href="https://mdu.edu.az/rektorla-%c9%99laq%c9%99"
+              >Rektora müraciət</a
+            >
+          </p>
+        </div>
+        <div class="category">
+          <div class="icon">
+    <div class="calendar-icon">
+  <i class="fa-regular fa-calendar"></i>
+  <span id="today-date"></span>
+</div>
+          </div>
+          <p>
+            <a href="https://mdu.edu.az/akademik-t%c9%99qvim/"
+              >Akademik təqvim</a
+            >
+          </p>
+        </div>
+      </div>
+      <div class="text container"><p>Kafedra Əməkdaşları</p></div>
+    </div>
+    <div class="swiper mySwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Aidə-Mustafayeva-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/01_CV_A.Mustafayeva.pdf"><p>Aidə Mustafayeva</p></a>
+
+            <div class="comment">Kafedra Müdiri</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="https://mdu.edu.az/wp-content/uploads/2022/01/Almaz-m-250x300.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/04/MF-ALMAZ-%C6%8FLIYEVA.pdf"><p>Almaz Əliyeva</p></a>
+           
+
+            <div class="comment">tex.f.d, dosent</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Elmira-Israfilova-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/04_CV_E.Israfilova.pdf"><p>Elmira İsrafilova</p>
+            </a>
+            <div class="comment">“tex.f.d., dosent”</div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="https://mdu.edu.az/wp-content/uploads/2022/01/Mohubb%C9%99t-m-237x300.png"
+                alt=""
+              />
+            </div>
+          <a href="https://mdu.edu.az/wp-content/uploads/2022/01/05_CV_M.Ahmedov.pdf"><p>Möhübbət Əhmədov</p></a>
+
+            <div class="comment">“tex.f.d, b/m”</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Zemfira-Eliyeva-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+          <a href="https://mdu.edu.az/wp-content/uploads/2022/01/07_CV_Z.%C6%8Fliyeva.pdf"> <p>Zemfira Əliyeva</p></a> 
+
+            <div class="comment">Baş müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src=""
+                alt=""
+              />
+            </div>
+           <a href="https://mdu.edu.az/wp-content/uploads/2022/02/09_CV_E.Xelilov.pdf"><p>Elnur Xəlilov</p></a>
+
+            <div class="comment">Baş müəllim</div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Rəsmiyyə-Emiraslanova-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/08_CV_R.%C6%8Fmiraslanova.pdf"><p>Rəsmiyyə Əmiraslanova</p></a>
+
+            <div class="comment">Baş müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Asudə-Abdurrahmanova-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/10_CV_A.Abdurrahmanova.pdf"><p>Asudə Abdurrahmanova</p></a>
+
+            <div class="comment">Baş müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Ceyhun-Elizadə-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+           <a href="https://mdu.edu.az/wp-content/uploads/2022/02/11_CV_C.%C6%8Flizad%C9%99.pdf"><p>Ceyhun Bəşir oğlu Əlizadə</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Səadət-Aslanova-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/12_CV_S.Aslanova.pdf"><p>Səadət Aslanova</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Səbnəm-Nəsirova-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/13_CV_Sh.Nesirova.pdf"><p>Şəbnəm Nəsirova</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Gunel-Baxsiyeva-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/14_CV_G.Baxshiyeva.pdf"><p>Günel Baxışova</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Nərmin-Ehmədova_-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/15_CV_N.Ehmedova.pdf"><p>Nərmin Əhmədova</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Məryəm-Esədova-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/16_CV_M.%C6%8Fs%C9%99dova.pdf"><p>Məryəm Əsədova</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaşlıq</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Elcin-Tagiyev-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/02/17_CV_E.Tagiyev.pdf"><p>Elçin Tağıyev</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Leyla-Ismayilzadə-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/18_CV_L.Ismayilzade.pdf"><p>Leyla İsmayılzadə</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Nuriyeva-Validə-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/19_CV_V.Nuriyeva.pdf"><p>Valide Nuriyeva</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Mədinə-Quliyeva-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/20_CV_M.Semedzade.pdf"><p>Mədinə Quliyeva</p></a>
+
+            <div class="comment">Laborant</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Azər-Huseyn-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="#"><p>Azər Hüseyn</p></a>
+
+            <div class="comment">Müəllim</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <h1>Əməkdaş</h1>
+
+          <div class="oneTes">
+            <div class="img">
+              <img
+                src="img/Dinarə-Islamova-1K-JPEG.jpg"
+                alt=""
+              />
+            </div>
+            <a href="https://mdu.edu.az/wp-content/uploads/2022/01/22_D.Bayramova.pdf"><p>Dinarə İslamova</p></a>
+
+            <div class="comment">Laborant</div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+    </div>
+    <!-- Haqqımızda Section -->
+<section id="haqqimizda" style="padding: 50px 0; background-color: #f5f9ff; text-align: center; font-family: Arial, sans-serif;">
+  <div style="max-width: 900px; margin: 0 auto;">
+    <h2 style="color: #0d3b7e; font-size: 32px; margin-bottom: 10px;">Haqqımızda</h2>
+    <hr style="width: 50px; border: 2px solid #0d3b7e; margin: 10px auto 30px;">
+    <p style="color: #555; font-size: 16px; line-height: 1.7;">
+      Kafedra Mingəçevir Politeknik İnstitutunun 04.05.2001-ci il tarixli əmri ilə "Ali riyaziyyat və AiS" kafedrası bazasında yaradılmışdır. 
+      2010-cu ildə yenidən təşkil edilərək "İnformasiya texnologiyaları və sistemləri" adlandırılmışdır. 
+      Hazırda kafedramızda 6 laboratoriya otağı fəaliyyət göstərir və tədris prosesinin səmərəliliyini yüksəltmək üçün müasir avadanlıqlarla təmin olunmuşdur. 
+      Kafedranın professor-müəllim heyəti öz sahəsinin tanınmış mütəxəssislərindən ibarətdir.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 30px;">
+      <!-- Missiyamız Card -->
+      <div style="flex: 1 1 300px; background-color: #0d3b7e; color: white; padding: 20px; border-radius: 10px; text-align: left; min-width: 280px;">
+        <h3 style="font-size: 20px; margin-bottom: 10px;">🎯 Missiyamız</h3>
+        <p style="font-size: 14px; line-height: 1.6;">
+          Tələbələrimizə İnformasiya Texnologiyaları sahəsində ən yaxşı təhsili və müasir bilikləri verərək, həm ölkə daxilində, həm də beynəlxalq səviyyədə rəqabətədavamlı, 
+          karyera imkanlarından faydalanan mütəxəssislər hazırlamağı məqsəd qoyuruq.
+        </p>
+      </div>
+
+      <!-- Vizyonumuz Card -->
+      <div style="flex: 1 1 300px; border: 2px solid #0d3b7e; padding: 20px; border-radius: 10px; text-align: left; min-width: 280px;">
+        <h3 style="font-size: 20px; margin-bottom: 10px;">👁️ Vizyonumuz</h3>
+        <p style="font-size: 14px; line-height: 1.6;">
+          Ölkə və regional səviyyədə tanınan, sənaye ilə güclü əlaqələr qurub ən çox iş və karyera imkanları yaradan, yüksək təhsil standartına sahib qabaqcıl kafedralardan biri olmaq.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <section class="news-section">
+  <div class="container">
+
+    <div class="news-heading">
+      <h2>Xəbərlər</h2>
+      <p>Son yeniliklər və elanlar</p>
+    </div>
+
+    <div class="news-grid">
+
+      <div class="news-card">
+        <img src="img/Xeber1.jpg" alt="">
+        <div class="news-content">
+          <h3>Mingəçevir Dövlət Universitetində “Sənaye inkişafında süni intellekt və data analitikası” mövzusunda seminar keçirilib</h3>
+          <p>Mingəçevir Dövlət Universitetində İnformasiya texnologiyaları kafedrasının təşkilatçılığı ilə “Sənaye inkişafında süni intellekt və data analitikası”...</p>
+          <a href="#">Daha çox</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="img/xeber 2.jpeg" alt="">
+        <div class="news-content">
+          <h3>Mingəçevir Dövlət Universitetində “Wireshark” proqramı üzrə kibertəhlükəsizlik təlimi keçirildi</h3>
+          <p>Mingəçevir Dövlət Universitetində kibertəhlükəsizlik sahəsində növbəti maarifləndirici təlim təşkil olunub...</p>
+          <a href="#">Daha çox</a>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <img src="img/xeber3.png" alt="">
+        <div class="news-content">
+          <h3>Mingəçevir Dövlət Universitetində “Proqramlaşdırma olimpiadaları” mövzusunda VEBINAR təşkil olunub</h3>
+          <p>Mingəçevir Dövlət Universitetində tələbələrin İCPC – beynəlxalq proqramlaşdırma olimiapadasında cəlb edilməsi üçün onlayn formatda Vebinar...</p>
+          <a href="#">Daha çox</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+   <footer class="footer">
+  <div class="footer-container container">
+
+    <!-- About -->
+    <div class="footer-box">
+      <h2>MDU</h2>
+      <p>Müasir təhsil</p>
+      <p>Doğru seçim</p>
+      <p>Uğurlu gələcək</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="footer-box">
+      <h2>Saytın xəritəsi</h2>
+      <ul>
+        <li><a href="#">Haqqımızda</a></li>
+        <li><a href="#">Xəbərlər</a></li>
+        <li><a href="#">Əlaqə</a></li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="footer-box">
+      <h2>Əlaqə</h2>
+      <p>D.Əliyeva küçəsi, 21</p>
+      <p>Mingəçevir AZ4500, Azərbaycan</p>
+      <p><a href="mailto:info@mdu.edu.az">info@mdu.edu.az</a></p>
+      <p>(+99424) 275-32-72</p>
+      <p><a href="https://mdu.edu.az/">mdu.edu.az</a></p>
+    </div>
+
+    <!-- Social / Search -->
+    <div class="footer-box">
+      <h2>Follow</h2>
+
+      <div class="social">
+        <!-- sadə ikonlar -->
+        <a href="#">🌐</a>
+        <a href="#">📘</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+      </div>
+
+      <form class="footer-form">
+        <input type="text" placeholder="Axtar..." />
+        <button type="submit">Göndər</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2024 Mingəçevir Dövlət Universiteti</p>
+  </div>
+</footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+      var swiper = new Swiper(".mySwiper", {
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+      });
+    </script>
+    <script>
+  const today = new Date();
+  const day = today.getDate().toString().padStart(2, '0');
+  document.getElementById("today-date").innerText = day;
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.16.0/Sortable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  var swiper = new Swiper(".mySwiper", {
+    loop: true,                // Slaydlar dövrələsin
+    autoplay: {
+      delay: 5000,             // 5000ms = 5 saniyə
+      disableOnInteraction: false, // İstifadəçi slider ilə oynasa belə autoplay davam etsin
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  });
+</script>
+<script>
+
+function toggleChat(){
+  const chat = document.getElementById("chatBox");
+
+  if(chat.style.display === "block"){
+    chat.style.display = "none";
+  } else {
+    chat.style.display = "block";
+  }
+}
+
+function sendMessage(){
+
+  const input = document.getElementById("userInput");
+  const messages = document.getElementById("messages");
+
+  const text = input.value.toLowerCase();
+
+  if(text==="") return;
+
+  messages.innerHTML += `<div class="user-msg">${text}</div>`;
+
+  let response="";
+
+  if(text.includes("kafedra")){
+    response="İnformasiya Texnologiyaları kafedrası Mingəçevir Dövlət Universitetində fəaliyyət göstərir.";
+  }
+
+  else if(text.includes("ixtisas")){
+    response="Kafedrada informasiya texnologiyaları və kompüter mühəndisliyi istiqamətləri mövcuddur.";
+  }
+
+  else if(text.includes("əlaqə")){
+    response="Əlaqə üçün universitetin rəsmi saytına müraciət edə bilərsiniz.";
+  }
+  else if(text.includes("elmira") || text.includes("israfilova")){
+response="Kafedranın dəyərli və savadlı müəlimlərindən biridir.";
+}
+else if(text.includes("əlaqə") || text.includes("telefon")){
+response="Əlaqə üçün Mingəçevir Dövlət Universitetinin rəsmi saytına müraciət edə bilərsiniz.";
+}
+
+else if(text.includes("universitet") || text.includes("mdu")){
+response="Mingəçevir Dövlət Universiteti Azərbaycanda fəaliyyət göstərən ali təhsil müəssisələrindən biridir.";
+}
+
+else if(text.includes("sayt")){
+response="Bu sayt İnformasiya Texnologiyaları kafedrası haqqında məlumat vermək məqsədilə hazırlanmışdır.";
+}
+
+  else{
+    response="Bağışlayın, sualı tam başa düşmədim.";
+  }
+
+  messages.innerHTML += `<div class="ai-msg">${response}</div>`;
+
+  messages.scrollTop = messages.scrollHeight;
+
+  input.value="";
+}
+const slider = document.getElementById("brightness");
+
+// load
+document.body.style.filter = `brightness(${localStorage.getItem("b") || 1})`;
+slider.value = (localStorage.getItem("b") || 1) * 100;
+
+slider.addEventListener("input", function () {
+  const val = this.value / 100;
+  document.body.style.filter = `brightness(${val})`;
+  localStorage.setItem("b", val);
+});
+</script>
+  </body>
+</html>
